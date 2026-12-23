@@ -2,9 +2,6 @@ import SwiftUI
 import UIKit
 import CoreText
 
-// Paste your free TMDB "API Key" (the short one) between the quotes.
-let tmdbAPIKey = "..."
-
 let genres = ["Action", "Comedy", "Drama", "Horror", "Romance", "Sci-Fi", "Thriller", "Animation", "Fantasy", "Documentary", "Other"]
 
 // Codable lets us turn movies into data that can be saved on the phone
@@ -65,7 +62,7 @@ struct TMDBError: Error {
 }
 
 func searchTMDB(for title: String) async throws -> [TMDBMovie] {
-    if tmdbAPIKey == "YOUR_API_KEY" {
+    if tmdbAPIKey.isEmpty || tmdbAPIKey == "your_api_key" {
         throw TMDBError(message: "Add your TMDB API key at the top of ContentView.swift.")
     }
 
